@@ -1,0 +1,82 @@
+﻿Test Case ID,Test Suite,Requirement ID,Test Scenario,Preconditions,Test Steps,Expected Result,Actual Result,Priority,Test Type,Automation Candidate,Status,Linked Defect ID
+TC-OBS-001,TS-01: User Registration & Authentication,FR-01,Verify successful user registration with valid mandatory inputs,User is not logged in and navigates to the Sign Up page.,"1. Open the Online Book Store Sign Up page.
+2. Enter Full Name 'Saleh Khattak'.
+3. Enter unregistered Email 'saleh.qa@example.com'.
+4. Enter Password 'ReadBooks@2026' and Confirm Password 'ReadBooks@2026'.
+5. Click 'Create Account'.","Account is created successfully, user session starts, and user is redirected to Homepage with 'Welcome, Saleh Khattak!' banner.",Account created and redirected to Homepage with welcome message.,High,Smoke,Yes (Automation Candidate),Pass,
+TC-OBS-002,TS-01: User Registration & Authentication,FR-01,Verify registration fails when using an already registered email address,An account with 'saleh.qa@example.com' already exists.,"1. Navigate to the Sign Up page.
+2. Enter Full Name 'Test User'.
+3. Enter existing Email 'saleh.qa@example.com'.
+4. Enter valid Password 'ReadBooks@2026'.
+5. Click 'Create Account'.",System blocks registration and displays inline error: 'An account with this email address already exists.',System prevented duplicate registration and displayed expected validation error.,High,Negative,Yes (Automation Candidate),Pass,
+TC-OBS-003,TS-01: User Registration & Authentication,"FR-01, NFR-02",Verify password complexity validation rejects weak passwords during sign up,User is on the Sign Up page.,"1. Enter Full Name 'Ali Khan' and Email 'ali.khan@example.com'.
+2. Enter weak Password '12345' (fewer than 8 chars, no uppercase/special char).
+3. Click 'Create Account'.","Form submission is blocked and password policy message is shown requiring >=8 characters, 1 uppercase, 1 number, and 1 special character.",Weak password rejected with clear password policy validation message.,Medium,Negative,Yes (Automation Candidate),Pass,
+TC-OBS-004,TS-01: User Registration & Authentication,FR-02,Verify registered user can log in with valid email and password,Registered user 'saleh.qa@example.com' exists and is logged out.,"1. Navigate to the Login page.
+2. Enter Email 'saleh.qa@example.com'.
+3. Enter Password 'ReadBooks@2026'.
+4. Click 'Sign In'.",User is authenticated and redirected to Homepage with My Account menu visible in header.,User logged in successfully and My Account header menu displayed.,High,Smoke,Yes (Automation Candidate),Pass,
+TC-OBS-005,TS-01: User Registration & Authentication,"FR-02, NFR-02",Verify login rejection with invalid password and generic security error message,Registered account 'saleh.qa@example.com' exists.,"1. Open Login page.
+2. Enter Email 'saleh.qa@example.com'.
+3. Enter incorrect Password 'WrongPass@11'.
+4. Click 'Sign In'.",Authentication fails and displays 'Invalid email or password.' without revealing which field was wrong.,Authentication rejected with 'Invalid email or password.' message.,High,Negative,Yes (Automation Candidate),Pass,
+TC-OBS-006,TS-01: User Registration & Authentication,"FR-02, NFR-02",Verify temporary account lockout after 5 consecutive failed login attempts,Registered user 'locktest@example.com' exists with 0 prior failed attempts.,"1. Navigate to Login page.
+2. Enter Email 'locktest@example.com' and incorrect Password 'BadPass!1'.
+3. Click 'Sign In' 5 consecutive times.
+4. Attempt a 6th login using the valid password.",Account locks for 15 minutes after the 5th failed attempt and displays lockout warning even on the 6th attempt.,System allowed 6th login attempt without locking the account after 5 consecutive failures.,High,Negative,No,Fail,BUG-003
+TC-OBS-007,TS-02: Book Catalog & Search,FR-03,Verify paginated book catalog loads default books on homepage/catalog page,Book database contains at least 30 active book listings.,"1. Navigate to the Book Store Catalog page.
+2. Inspect displayed book cards and pagination controls at the bottom.
+3. Click 'Page 2'.","Page 1 displays 12 book cards with cover, title, author, and price; clicking Page 2 loads the next set of books smoothly.",12 books rendered per page and Page 2 loaded distinct catalog items.,High,Smoke,Yes (Automation Candidate),Pass,
+TC-OBS-008,TS-02: Book Catalog & Search,FR-03,Verify filtering book catalog by category returns only matching category books,User is on the Catalog page.,"1. Select 'Software Engineering' from the Category sidebar filter.
+2. Inspect all returned book cards.",Only books categorized under 'Software Engineering' are displayed and active filter chip is visible.,Catalog filtered accurately to Software Engineering titles.,Medium,Regression,Yes (Automation Candidate),Pass,
+TC-OBS-009,TS-02: Book Catalog & Search,FR-03,Verify sorting book catalog by 'Price: Low to High' orders items accurately,User is viewing 'Software Engineering' category with multiple books.,"1. Open the 'Sort By' dropdown.
+2. Select 'Price: Low to High'.
+3. Compare prices of displayed books from first to last.","Books are sorted in strictly non-decreasing numerical price order (e.g., $19.99, $29.99, $35.00, $45.00).",Books sorted lexicographically as strings ($105.00 appeared before $19.99).,Medium,Regression,Yes (Automation Candidate),Fail,BUG-007
+TC-OBS-010,TS-02: Book Catalog & Search,FR-04,Verify keyword search by exact book title returns matching book,Book 'Clean Code' by Robert C. Martin exists in catalog.,"1. Click the global search input on the Homepage.
+2. Type 'Clean Code' and press Enter.","Search results display 'Clean Code' with cover image, author 'Robert C. Martin', price '$35.00', and stock badge.",Matching book 'Clean Code' returned within 0.6 seconds with complete details.,High,Smoke,Yes (Automation Candidate),Pass,
+TC-OBS-011,TS-02: Book Catalog & Search,FR-04,Verify case-insensitive partial search by author name returns all books by author,Books by 'Martin Fowler' exist in catalog.,"1. Enter 'martin fow' in lowercase in the search bar.
+2. Click the Search icon.","All books authored by 'Martin Fowler' (e.g., 'Refactoring') are displayed.",Case-insensitive partial author search returned all Martin Fowler books.,Medium,Regression,Yes (Automation Candidate),Pass,
+TC-OBS-012,TS-02: Book Catalog & Search,FR-04,Verify searching for a non-existent book displays user-friendly empty state,User is on the Homepage.,"1. Enter 'NonExistentBookXYZ999' into the search bar.
+2. Submit the search.",System displays 'No books found matching NonExistentBookXYZ999' along with suggested categories.,Empty-state message and category suggestions displayed properly.,Medium,Negative,Yes (Automation Candidate),Pass,
+TC-OBS-013,TS-03: Book Details & Inventory,FR-05,Verify Book Details page displays complete metadata for selected book,User searched or browsed to 'The Pragmatic Programmer'.,"1. Click on 'The Pragmatic Programmer' card.
+2. Inspect all elements on the Book Details page.","Page displays Title, Author, Cover Image, ISBN, Publisher, Synopsis, Price ($42.99), Average Rating, 'In Stock' badge, and enabled 'Add to Cart' button.","All metadata fields, cover image, stock indicator, and CTA button rendered accurately.",High,Smoke,Yes (Automation Candidate),Pass,
+TC-OBS-014,TS-03: Book Details & Inventory,"FR-05, FR-06",Verify 'Add to Cart' button is disabled for Out-of-Stock books,Book 'Design Patterns (Hardcover)' has inventory count = 0.,"1. Navigate to Book Details page for 'Design Patterns (Hardcover)'.
+2. Inspect stock status label and 'Add to Cart' CTA.",Stock status shows 'Out of Stock' and 'Add to Cart' button is disabled/unclickable.,Out of Stock badge displayed and Add to Cart button properly disabled.,High,Negative,Yes (Automation Candidate),Pass,
+TC-OBS-015,TS-04: Shopping Cart Management,FR-06,Verify adding an in-stock book updates cart badge and cart subtotal,Cart is empty; 'Clean Code' ($35.00) is In Stock.,"1. Open Book Details page for 'Clean Code'.
+2. Select Quantity '2'.
+3. Click 'Add to Cart'.
+4. Open the Shopping Cart page.",Header cart badge updates to '2' and Shopping Cart shows 'Clean Code' x 2 with line total and subtotal of '$70.00'.,Header badge updated to 2 and subtotal calculated as $70.00.,High,Smoke,Yes (Automation Candidate),Pass,
+TC-OBS-016,TS-04: Shopping Cart Management,FR-06,Verify adding same book again increments existing line-item quantity instead of duplicating row,'Clean Code' (Qty: 1) is already in the cart.,"1. Return to 'Clean Code' Book Details page.
+2. Leave Quantity as '1' and click 'Add to Cart'.
+3. Open Shopping Cart.",Shopping cart displays a single row for 'Clean Code' with Quantity '2' and total '$70.00'.,Single cart row maintained and quantity incremented to 2.,Medium,Regression,Yes (Automation Candidate),Pass,
+TC-OBS-017,TS-04: Shopping Cart Management,FR-06,Verify system prevents increasing item quantity beyond available inventory,Book 'Domain-Driven Design' has only 3 copies left in stock.,"1. Add 3 copies of 'Domain-Driven Design' to cart.
+2. On the Shopping Cart page, click '+' to increase quantity to 4.",System restricts quantity at 3 and displays warning 'Maximum available stock (3) reached.',Quantity stayed at 3 and stock limit notification appeared.,Medium,Negative,Yes (Automation Candidate),Pass,
+TC-OBS-018,TS-04: Shopping Cart Management,FR-07,Verify removing an item from multi-item shopping cart recalculates subtotal immediately,Cart has 'Clean Code' ($35.00) and 'Refactoring' ($45.00); subtotal = $80.00.,"1. Open the Shopping Cart page.
+2. Click 'Remove' icon next to 'Clean Code'.","'Clean Code' disappears from cart, badge updates to '1', and subtotal recalculates to '$45.00'.",'Clean Code' removed and subtotal updated immediately to $45.00.,High,Regression,Yes (Automation Candidate),Pass,
+TC-OBS-019,TS-04: Shopping Cart Management,FR-07,Verify guest cart items persist and merge after user logs in at checkout,Guest user has 1 book ('Clean Code') in session cart.,"1. Click 'Proceed to Checkout' as a guest.
+2. Log in with registered account 'saleh.qa@example.com' (which had 0 items).
+3. View Checkout Order Summary.",Guest cart item 'Clean Code' is preserved in the authenticated user's cart on Checkout.,Guest cart item persisted seamlessly after login.,Medium,Regression,No,Pass,
+TC-OBS-020,"TS-05: Checkout, Payment & Order Confirmation",FR-08,Verify unauthenticated user attempting checkout is redirected to Login page,Guest user has items in cart and is not logged in.,"1. Navigate to Shopping Cart.
+2. Click 'Proceed to Checkout'.",System redirects user to Login page with returnUrl=/checkout prompt.,Redirected to Login page with prompt to sign in to continue checkout.,High,Regression,Yes (Automation Candidate),Pass,
+TC-OBS-021,"TS-05: Checkout, Payment & Order Confirmation",FR-08,Verify checkout validation blocks submission when required shipping address fields are empty,Logged-in user is on Checkout page with items in cart.,"1. Leave Street Address, City, and Postal Code blank.
+2. Click 'Continue to Payment'.",Checkout does not advance and highlights mandatory shipping fields with inline error messages.,"Inline required-field errors displayed for Street Address, City, and Postal Code.",Medium,Negative,Yes (Automation Candidate),Pass,
+TC-OBS-022,"TS-05: Checkout, Payment & Order Confirmation","FR-08, FR-09",Verify successful checkout and Order ID generation with valid credit card payment,Logged-in customer is on Checkout with 'Clean Code' ($35.00) in cart.,"1. Enter valid Shipping Address 'House 12, Sector F-10, Islamabad, 44000'.
+2. Select Standard Shipping ($5.00).
+3. Enter valid Visa test card details and click 'Place Order'.","Payment authorizes ($40.00), stock decrements by 1, cart empties, and Order Confirmation screen displays unique Order ID.",Payment authorized and Order Confirmation displayed Order ID #OBS-10089.,High,Smoke,Yes (Automation Candidate),Pass,
+TC-OBS-023,"TS-05: Checkout, Payment & Order Confirmation",FR-08,Verify checkout handles declined/expired credit card without deducting inventory,Logged-in customer is on Checkout Payment step.,"1. Enter valid shipping details.
+2. Enter expired/declined test card (Exp: 01/23) and click 'Place Order'.","Order is not created, inventory remains unchanged, cart items are retained, and payment failure alert is displayed.",Declined card rejected gracefully; cart items and inventory preserved.,High,Negative,Yes (Automation Candidate),Pass,
+TC-OBS-024,"TS-05: Checkout, Payment & Order Confirmation",FR-08,Verify preventing duplicate order charge on rapid double-click of 'Place Order' button,Logged-in customer entered valid shipping and card details on Checkout.,"1. Rapidly double-click the 'Place Order' submit button before page redirect completes.
+2. Check Order History and payment transaction logs.",'Place Order' button disables immediately on first click and only 1 order/transaction is processed.,"Button remained active during network request, creating two duplicate orders (#OBS-10090 and #OBS-10091).",High,Negative,No,Fail,BUG-012
+TC-OBS-025,"TS-05: Checkout, Payment & Order Confirmation",FR-09,Verify automated Order Confirmation email receipt is delivered after purchase,Order #OBS-10089 was successfully placed by 'saleh.qa@example.com'.,"1. Open inbox for 'saleh.qa@example.com' within 2 minutes of checkout.
+2. Verify email subject, Order ID, itemized breakdown, and total paid.","Confirmation email arrives containing Order #OBS-10089, itemized prices, shipping address, and delivery estimate.",SMTP notification service timed out in staging (HTTP 503); confirmation email could not be verified.,Medium,Regression,No,Blocked,BUG-014
+TC-OBS-026,"TS-05: Checkout, Payment & Order Confirmation","FR-09, FR-10",Verify downloading PDF invoice from Order Confirmation / Order History,Order confirmation email/receipt service is active for Order #OBS-10089.,"1. Open Order #OBS-10089 details page.
+2. Click 'Download Invoice (PDF)'.",Valid PDF receipt downloads matching order totals and billing info.,Blocked because invoice microservice depends on the down receipt/SMTP worker (BUG-014).,Low,Regression,No,Blocked,BUG-014
+TC-OBS-027,TS-06: Account Management & NFR Verification,FR-10,Verify logged-in customer can view past orders and fulfillment status in Order History,Customer has completed at least one order (#OBS-10089).,"1. Click 'My Account' -> 'Order History'.
+2. Locate Order '#OBS-10089'.","Order #OBS-10089 is listed chronologically showing order date, total '$40.00', and status 'Processing'.","Order #OBS-10089 displayed accurately with date, total, and status.",Medium,Regression,Yes (Automation Candidate),Pass,
+TC-OBS-028,TS-06: Account Management & NFR Verification,FR-10,Verify updating user profile phone number and default shipping address persists,Customer is logged into My Account -> Profile Settings.,"1. Update Phone Number to '+92-300-1234567' and Address to 'Sector G-11, Islamabad'.
+2. Click 'Save Changes' and refresh the page.",Success toast appears and updated phone/address values persist after page reload.,Save button showed spinner indefinitely and threw 500 error when '+' character was included in phone field.,Medium,Regression,Yes (Automation Candidate),Fail,BUG-016
+TC-OBS-029,TS-06: Account Management & NFR Verification,NFR-01,Verify Homepage load time (<=2.0s) and Search response latency (<=1.0s),Staging environment running under baseline traffic.,"1. Clear browser cache and open Chrome DevTools Network tab.
+2. Load Homepage 5 times and record DOMContentLoaded/LCP.
+3. Execute 5 book title searches and measure API + render time.",Homepage loads in <= 2.0 seconds (P95) and search queries render within <= 1.0 second.,Average Homepage load = 1.42s; Average Search response = 0.58s (within SLA).,High,Smoke,Yes (Automation Candidate),Pass,
+TC-OBS-030,TS-06: Account Management & NFR Verification,NFR-02,Verify HTTPS enforcement and XSS input sanitization on search and form inputs,Application accessible over HTTP/HTTPS.,"1. Request http://staging-bookstore.example.com and verify redirect.
+2. Enter '<script>alert(1)</script>' into the Book Search bar and submit.","HTTP redirects to HTTPS (TLS 1.3) with 301/308, and script payload is safely escaped without executing JavaScript.",HTTPS enforced and XSS payload rendered safely as escaped plain text.,High,Negative,Yes (Automation Candidate),Pass,
