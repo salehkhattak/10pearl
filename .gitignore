@@ -1,0 +1,27 @@
+# Node / Cypress
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+Assignment_06_Cypress_Automation/cypress/videos/
+Assignment_06_Cypress_Automation/cypress/downloads/
+
+# Java / Maven / TestNG / Selenium
+target/
+*.class
+*.jar
+*.war
+*.ear
+test-output/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS / Temp
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+__pycache__/

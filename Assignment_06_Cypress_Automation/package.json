@@ -1,0 +1,17 @@
+{
+  "name": "assignment-06-saucedemo-cypress-automation",
+  "version": "1.0.0",
+  "description": "10Pearls QA Internship - Assignment No. 6: End-to-End UI Automation for SauceDemo using Cypress, Page Object Model (POM), and Custom Commands",
+  "author": "Saleh Khattak",
+  "license": "MIT",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:headed": "cypress run --headed --browser chrome",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}

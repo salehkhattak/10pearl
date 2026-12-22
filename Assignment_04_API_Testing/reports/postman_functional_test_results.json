@@ -1,0 +1,90 @@
+[
+  {
+    "name": "GET - Retrieve All Posts",
+    "method": "GET",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "status_code": 200,
+    "expected_status": 200,
+    "response_time_ms": 717.89,
+    "assertions_total": 5,
+    "assertions_passed": 5,
+    "passed": true
+  },
+  {
+    "name": "GET - Retrieve Single Post by ID (Post #1)",
+    "method": "GET",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "status_code": 200,
+    "expected_status": 200,
+    "response_time_ms": 32.34,
+    "assertions_total": 4,
+    "assertions_passed": 4,
+    "passed": true
+  },
+  {
+    "name": "GET - Filter Posts by User ID (userId=1)",
+    "method": "GET",
+    "url": "https://jsonplaceholder.typicode.com/posts?userId=1",
+    "status_code": 200,
+    "expected_status": 200,
+    "response_time_ms": 237.03,
+    "assertions_total": 3,
+    "assertions_passed": 3,
+    "passed": true
+  },
+  {
+    "name": "GET - Retrieve Comments for Post #1",
+    "method": "GET",
+    "url": "https://jsonplaceholder.typicode.com/posts/1/comments",
+    "status_code": 200,
+    "expected_status": 200,
+    "response_time_ms": 372.22,
+    "assertions_total": 3,
+    "assertions_passed": 3,
+    "passed": true
+  },
+  {
+    "name": "GET - Non-Existent Post ID (404 Negative Test)",
+    "method": "GET",
+    "url": "https://jsonplaceholder.typicode.com/posts/99999",
+    "status_code": 404,
+    "expected_status": 404,
+    "response_time_ms": 240.96,
+    "assertions_total": 3,
+    "assertions_passed": 3,
+    "passed": true
+  },
+  {
+    "name": "POST - Create a New Post",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "status_code": 201,
+    "expected_status": 201,
+    "response_time_ms": 835.88,
+    "assertions_total": 4,
+    "assertions_passed": 4,
+    "passed": true
+  },
+  {
+    "name": "PUT - Update Existing Post #1",
+    "method": "PUT",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "status_code": 200,
+    "expected_status": 200,
+    "response_time_ms": 663.12,
+    "assertions_total": 4,
+    "assertions_passed": 4,
+    "passed": true
+  },
+  {
+    "name": "DELETE - Delete Existing Post #1",
+    "method": "DELETE",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "status_code": 200,
+    "expected_status": 200,
+    "response_time_ms": 626.27,
+    "assertions_total": 3,
+    "assertions_passed": 3,
+    "passed": true
+  }
+]

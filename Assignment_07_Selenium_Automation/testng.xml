@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="10Pearls Assignment 07 - SauceDemo Selenium Automation Suite" verbose="1" parallel="false">
+
+    <listeners>
+        <listener class-name="com.tenpearls.automation.listeners.TestListener"/>
+    </listeners>
+
+    <test name="01 - Login Failure Scenarios">
+        <classes>
+            <class name="com.tenpearls.automation.tests.LoginFailureTest"/>
+        </classes>
+    </test>
+
+    <test name="02 - Login Success and Homepage Validation">
+        <classes>
+            <class name="com.tenpearls.automation.tests.LoginSuccessAndHomepageTest"/>
+        </classes>
+    </test>
+
+    <test name="03 - Product Navigation and Detail Validation">
+        <classes>
+            <class name="com.tenpearls.automation.tests.ProductNavigationTest"/>
+        </classes>
+    </test>
+
+</suite>
